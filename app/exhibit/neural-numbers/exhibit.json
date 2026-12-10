@@ -1,0 +1,11 @@
+{
+  "title": "Neural Numbers",
+  "tagline": "How does a learning model read handwriting?",
+  "description": "Draw a digit, follow the calculation from 784 pixels to ten scores, and teach the model a new symbol. A real 32-neuron model reads 387 of 400 held-out test digits correctly, and its mistakes are part of the story.",
+  "accent": "blue",
+  "image": "/exhibits/neural-numbers/concept-installation.jpg",
+  "imageAlt": "Concept rendering, not a photograph: at a proposed museum installation, a child draws a 7 while a large display shows the input picture, hidden neurons and ten answer bars.",
+  "note": ["From a mark to a prediction.", "What happens in between?"],
+  "status": "proposal",
+  "order": 50
+}

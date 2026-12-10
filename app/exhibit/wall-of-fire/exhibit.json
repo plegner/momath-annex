@@ -1,0 +1,11 @@
+{
+  "title": "The Wall of Fire",
+  "tagline": "What shapes are hiding inside a solid?",
+  "description": "At MoMath, a plane of red laser light passes through cubes, cones, cylinders and other solids. The glowing slice changes as the solid moves. Predict it, find it, and explain why it appears.",
+  "accent": "red",
+  "image": "/exhibits/wall-of-fire/hero.jpg",
+  "imageAlt": "A visitor at MoMath holds a clear cube in The Wall of Fire's red laser plane. A glowing red slice shows inside the cube.",
+  "note": ["Six square faces.", "One hexagon inside."],
+  "status": "live",
+  "order": 40
+}

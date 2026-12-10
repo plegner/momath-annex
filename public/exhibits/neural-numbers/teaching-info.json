@@ -1,0 +1,61 @@
+{
+  "architecture": "784 → 32 ReLU neurons → 10 softmax outputs",
+  "hiddenSize": 32,
+  "parameters": 25450,
+  "seed": 260014,
+  "trainingCount": 52000,
+  "sourceTestCount": 13000,
+  "bundledRehearsalCount": 2400,
+  "bundledTestCount": 400,
+  "offlineOptimizer": "Adam (deterministic NumPy CPU, batches 128, 20 passes)",
+  "checkpoints": [
+    {
+      "epoch": 0,
+      "examplesSeen": 0,
+      "demoCorrect": 31,
+      "demoTotal": 400,
+      "sourceTestCorrect": 1067,
+      "sourceTestTotal": 13000
+    },
+    {
+      "epoch": 1,
+      "examplesSeen": 52000,
+      "demoCorrect": 374,
+      "demoTotal": 400,
+      "sourceTestCorrect": 12130,
+      "sourceTestTotal": 13000
+    },
+    {
+      "epoch": 20,
+      "examplesSeen": 1040000,
+      "demoCorrect": 387,
+      "demoTotal": 400,
+      "sourceTestCorrect": 12567,
+      "sourceTestTotal": 13000
+    }
+  ],
+  "evaluationNote": "The 400 bundled digits and all 13000 source test images are excluded from training. These are the source project split, not the official MNIST benchmark split. Model scores are not calibrated correctness probabilities.",
+  "personalTraining": {
+    "algorithm": "SGD with momentum 0.8; learning rate 0.03 for outputs and 0.0054 for input weights",
+    "stepsPerTeachingAction": 48,
+    "batchSize": 32,
+    "humanDrawingsAddedPerAction": 1,
+    "glyphPresentationsPerAction": 384,
+    "generatedAugmentedVariantsPerAction": 288,
+    "digitRehearsalsPerAction": 1152,
+    "note": "Eight glyph examples and 24 labeled digit rehearsal images in each batch. Small shifted/scaled/rotated variants are generated explicitly and are not counted as independent human drawings. All layers are updated, using a smaller rate for the inherited input layer."
+  },
+  "version": 11,
+  "baselineId": "v11-full-52000-32-neurons-7361491ce9433daf",
+  "weightsSha256": "7361491ce9433daf70e10657750a7d86c39fc72267d63eff6653612ee46c769f",
+  "preparedCheckpointsIncluded": 1,
+  "restoration": {
+    "source": "Neural_Numbers_Concept_v9/assets/neural/teaching-stages.js",
+    "sourceCheckpoint": "stage-20",
+    "weightsRestoredExactly": true,
+    "description": "The original full-source final model is restored; this is not a new training run. Only the final checkpoint is shipped in V11."
+  },
+  "displayedGallery": "All 400 bundled test images; none are used in baseline training or Design rehearsal.",
+  "quizSelection": "Every batch has four random test images and at least one test image the restored model gets wrong or finds close (top-two score gap at most 0.15). The complete 400-image gallery is unchanged and balanced.",
+  "baselineAugmentation": "No rotated or flipped copies are added to this restored baseline. Design adds small transformed copies of visitor symbols only, as described below."
+}

@@ -1,0 +1,60 @@
+NEURAL NUMBERS — ATTRIBUTION AND LICENSE INFORMATION
+==================================================
+
+This MoMath concept demo is inspired by IMAGINARY's Neural Numbers project.
+Original project: https://github.com/IMAGINARY/neural-numbers
+Program: https://www.imaginary.org/program/neural-numbers
+Created by Aaron Montag for IMAGINARY gGmbH; further adaptations by Eric Londaits.
+
+Version 11 restores the independently trained, fully inspectable dense network
+used in Version 9: 784 grayscale input values, 32 ReLU neurons, and 10 softmax
+digit outputs. Starting from random weights, it learned from all 52,000 images
+in the source project's training split. The bundled saved state contains the
+final weights after twenty passes; the full training-image collection is not
+shipped in this browser demo. The 400-image gallery now shows held-out test
+images, not training images. None of those 400 images is used to update weights.
+Design copies the baseline, adds an eleventh output, and updates its actual
+weights using visitor drawings, small generated variants of those drawings,
+and 2,400 digit rehearsal images drawn from the original training split.
+The browser engine and explanatory copy are independent MoMath concept work.
+
+MNIST DATA
+The source repository attributes MNIST to Yann LeCun and Corinna Cortes, as a
+derivative of original NIST datasets, and identifies its license as Creative
+Commons Attribution-ShareAlike 3.0:
+https://creativecommons.org/licenses/by-sa/3.0/
+This demo redistributes the source data under those stated terms. It bundles
+2,400 rehearsal digits, 400 separate held-out test images, and 38 previously
+selected held-out images retained for compatibility with the older gallery API.
+The V11 quiz and displayed gallery draw only from the same 400 test images.
+Quiz challenges are verified using the restored model. None of the source test
+images is used to update the saved network or the personal network.
+See dataset-info.json for source indices and teaching-info.json for training.
+The source project's 52,000/13,000 split is not the official MNIST benchmark split.
+
+No visitor drawings are sent to a server or included in the bundled dataset.
+The five-picture quiz includes a current-model challenge, not a measured test
+of human handwriting difficulty or a random estimate of overall accuracy.
+Model scores are not calibrated probabilities of correctness.
+
+The original software's MIT notice is preserved below. The original project
+separately licenses its explanatory texts CC BY-SA 4.0; no such original prose
+has been copied into this new explanatory material.
+
+ORIGINAL SOFTWARE LICENSE
+Copyright 2019-2022 IMAGINARY gGmbH
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

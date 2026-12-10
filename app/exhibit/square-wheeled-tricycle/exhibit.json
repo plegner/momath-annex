@@ -1,0 +1,11 @@
+{
+  "title": "Square-Wheeled Tricycle",
+  "tagline": "Can a square wheel roll smoothly?",
+  "description": "At MoMath you can pedal a tricycle with square wheels around a bumpy track, and the ride is perfectly smooth. The secret is in the shape of the bumps. Which other wheels could ride on a road built for them, and which one cannot?",
+  "accent": "red",
+  "image": "/exhibits/square-wheeled-tricycle/thumbnail.svg",
+  "imageAlt": "A square wheel resting on a road of upside-down arches. The red axle path behind it is a straight horizontal line.",
+  "note": ["Four corners.", "Not one bump."],
+  "status": "live",
+  "order": 30
+}
