@@ -1,10 +1,60 @@
+# Agent instructions: MoMath Digital Annex
+
+This repo is the MoMath Digital Annex: interactive digital exhibits from the National Museum of
+Mathematics, built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
+
+**Creating or revising an exhibit? Read [PROMPT.md](spec/PROMPT.md) first.** It is the editorial,
+pedagogical, design and mathematical brief. This file covers how the repo works.
+
+## Commands
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run format  # Prettier and ESLint autofix (also sorts Tailwind classes)
+npm run lint    # Prettier check, ESLint (no warnings) and TypeScript, as CI runs on every PR
+npm run build   # Production build
+```
+
+To add an exhibit, copy `app/exhibit/template` to `app/exhibit/<slug>` and
+`public/exhibits/template` to `public/exhibits/<slug>`.
+
+Run `npm run format`, `npm run lint` and `npm run build` before handing work back.
+
+## Layout and rules
+
+- **One exhibit = two folders.** `app/exhibit/<slug>/` (page, `exhibit.json`, interactive,
+  `math.ts`, `strings.ts`) and `public/exhibits/<slug>/` (thumbnail, images, downloads).
+  An exhibit change touches nothing else.
+- **Registry is automatic.** `components/exhibits.ts` reads every `app/exhibit/*/exhibit.json`; the
+  landing grid updates itself. The same file renders the exhibit hero (`<ExhibitHero exhibit={info} />`) and the page metadata (`exhibitMetadata(info)`). `"listed": false` hides an exhibit.
+- **Shared components** live in `components/`.
+  Import them from `@/components` (pages and `"use client"` files alike). `components/exhibits.ts`
+  reads the disk, so it is not in the `index.ts` barrel; import it directly, from server code only.
+  - Missing something reusable? Add it to `components/` in a separate change and export it
+    from `index.ts`; don't restyle ad hoc inside an exhibit. Keep a component inline where it is
+    used if only one place needs it.
+- **Design tokens** are in `app/globals.css` (`@theme`): only the brand colours, their `-50`
+  tints and `yellow-700`. Use Tailwind's defaults for everything else (`gray-*` for text and lines,
+  `text-sm`, `rounded-2xl`) and avoid arbitrary `[...]` values. Plain `<h1>`, `<h2>`, `<p>` and
+  `<strong>` are already styled, and Tailwind resets margins and list styles, so don't add `m-0`
+  or `list-none`. Canvas drawing may use the four MoMath hex values directly.
+- **Mathematics in `math.ts`**: pure functions, no React, no visitor-facing text. Verify it with a
+  quick script, e.g. `node --experimental-strip-types -e 'import("./app/exhibit/<slug>/math.ts").then(m => …)'`.
+- **Words in `strings.ts`** when a script assembles them, so pages can be translated later.
+- **Accessibility**: label canvases (`role="img"` + `aria-label`), keep controls keyboard
+  operable, respect `prefers-reduced-motion`, keep touch targets at least 40 px.
+- `old-prototype/` is the earlier static Global Golf prototype, kept for reference. Don't import
+  from it or edit it.
+- Never deploy or publish. Don't commit unless asked.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `digital-annex/node_modules/next/dist/docs` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-This block is written and re-added by `next dev` — verify at `digital-annex/node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
 
