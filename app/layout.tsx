@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 // Gotham Book and Medium with their real italic faces (see README → Credits).
@@ -57,12 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${gotham.variable} ${symbols.variable} scroll-pt-20 motion-safe:scroll-smooth`}>
       <body className="flex min-h-screen flex-col text-gray-800 antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2"
-        >
-          Skip to the experience
-        </a>
+        <Analytics />
         <div className="fixed inset-x-0 top-0 z-50 h-2 momath-rule" aria-hidden="true" />
 
         <header className="wrap pt-8 pb-5">
