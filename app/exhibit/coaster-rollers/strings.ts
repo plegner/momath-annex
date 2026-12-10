@@ -4,8 +4,7 @@ import type { ShapeId } from "./math";
 export const SHAPES: Record<ShapeId, { name: string; explain: string }> = {
   triangle: {
     name: "Triangle",
-    explain:
-      "A corner pushes the board up, then a flat side lets it drop. The gap changes between 34.6 mm and 40 mm.",
+    explain: "A corner pushes the board up, then a flat side lets it drop. The gap changes between 34.6 mm and 40 mm.",
   },
   square: {
     name: "Square",

@@ -6,8 +6,8 @@ import type { ReactNode } from "react";
  */
 export function LabCard({ stage, findings }: { stage: ReactNode; findings: ReactNode }) {
   return (
-    <div className="grid overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-card lg:grid-cols-[minmax(0,1fr)_320px]">
-      <div className="grid min-w-0 content-start gap-4 border-b border-gray-200 p-4 sm:p-5 lg:border-r lg:border-b-0">
+    <div className="grid overflow-hidden rounded-[var(--radius-card)] border border-line bg-paper shadow-[var(--shadow-card)] lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid min-w-0 content-start gap-4 border-b border-line p-4 sm:p-5 lg:border-r lg:border-b-0">
         {stage}
       </div>
       <aside className="grid min-w-0 content-start gap-4 p-4 sm:p-6">{findings}</aside>
@@ -29,19 +29,15 @@ export function Stat({
 }) {
   return (
     <div className="grid min-w-0 gap-px">
-      <span className="text-2xs font-medium tracking-widest text-gray-500 uppercase">{label}</span>
-      <span className={`text-lg font-medium tabular-nums ${warn ? "text-burgundy" : ""}`}>
-        {value}
-      </span>
-      {note && <span className="text-xs text-gray-500">{note}</span>}
+      <span className="text-[0.58rem] font-medium tracking-[0.1em] text-ink-3 uppercase">{label}</span>
+      <span className={`text-lg font-medium tabular-nums ${warn ? "text-burgundy" : "text-ink"}`}>{value}</span>
+      {note && <span className="text-[0.7rem] text-ink-3">{note}</span>}
     </div>
   );
 }
 
 export function StatGrid({ children }: { children: ReactNode }) {
-  return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-3.5 border-t border-gray-200 pt-4">{children}</div>
-  );
+  return <div className="grid grid-cols-2 gap-x-4 gap-y-3.5 border-t border-line pt-4">{children}</div>;
 }
 
 /** Status pill: "ok" (green) or "warn" (burgundy). */
@@ -74,7 +70,7 @@ export function Segmented<T extends string | number>({
     <div
       role="group"
       aria-label={label}
-      className="inline-flex flex-wrap gap-1 rounded-lg border border-gray-200 bg-white p-1"
+      className="inline-flex flex-wrap gap-1 rounded-[9px] border border-line bg-paper p-1"
     >
       {options.map((o) => (
         <button
@@ -82,8 +78,8 @@ export function Segmented<T extends string | number>({
           type="button"
           aria-pressed={o.value === value}
           onClick={() => onChange(o.value)}
-          className={`min-h-9 min-w-9 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors ${
-            o.value === value ? "bg-blue text-white" : "text-gray-600 hover:text-blue"
+          className={`min-h-9 min-w-9 cursor-pointer rounded-md px-3 text-[0.8rem] font-medium transition-colors ${
+            o.value === value ? "bg-blue text-white" : "text-ink-2 hover:text-blue"
           }`}
         >
           {o.label}
@@ -113,11 +109,11 @@ export function Slider({
 }) {
   return (
     <label className="grid min-w-0 flex-1 basis-48 gap-1">
-      <span className="text-2xs font-medium tracking-widest text-gray-500 uppercase">{label}</span>
+      <span className="text-[0.62rem] font-medium tracking-[0.08em] text-ink-3 uppercase">{label}</span>
       <span className="flex items-center gap-3">
         <input
           type="range"
-          className="min-w-0 flex-1 accent-blue"
+          className="min-w-0 flex-1"
           min={min}
           max={max}
           step={step}
@@ -125,7 +121,7 @@ export function Slider({
           onChange={(e) => onChange(Number(e.target.value))}
         />
         {display !== undefined && (
-          <b className="text-sm whitespace-nowrap tabular-nums">{display}</b>
+          <b className="text-sm font-medium whitespace-nowrap text-ink tabular-nums">{display}</b>
         )}
       </span>
     </label>

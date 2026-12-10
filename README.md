@@ -17,7 +17,7 @@ All exhibits live in a folder in the `app/exhibit` directory. To add a new exhib
 
 Every exhibit folder needs to contain at least these two files:
 
-* `exhibit.json`: title, tagline, description, accent, image, note, status: drives the hero, tile and metadata
-* `page.tsx`: the HTML page, composed from shared sections, and using lots of shared components
+- `exhibit.json`: title, tagline, description, accent, image, note, status: drives the hero, tile and metadata
+- `page.tsx`: the HTML page, composed from shared sections, and using lots of shared components
 
 Use [PROMPT.md](PROMPT.md) to generate new exhibits using AI agents, including the full editorial, pedagogical and design brief.

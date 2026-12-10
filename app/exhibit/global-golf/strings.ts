@@ -1,6 +1,23 @@
 /* Global Golf: visitor-facing words used by the game, kept apart for translation. {name} is filled in at run time. */
 
-export const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+export const COMPASS = [
+  "N",
+  "NNE",
+  "NE",
+  "ENE",
+  "E",
+  "ESE",
+  "SE",
+  "SSE",
+  "S",
+  "SSW",
+  "SW",
+  "WSW",
+  "W",
+  "WNW",
+  "NW",
+  "NNW",
+];
 
 export const T = {
   holeTitle: "Hole {n}: {from} to {to}",

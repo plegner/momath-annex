@@ -20,14 +20,16 @@ export function ExhibitHero({ exhibit }: { exhibit: ExhibitInfo }) {
     <section className="wrap grid items-center gap-10 pt-6 pb-14 md:grid-cols-2 md:pb-20">
       <div className="grid gap-5">
         <h1>{exhibit.title}</h1>
-        <p className={`text-2xl font-medium tracking-tight text-balance lg:text-3xl ${accent.text}`}>
+        <p
+          className={`m-0 text-[clamp(1.35rem,2.6vw,1.8rem)] leading-snug font-medium tracking-tight text-balance ${accent.text}`}
+        >
           {exhibit.tagline}
         </p>
-        <p className="max-w-lg text-lg leading-relaxed text-gray-600">
+        <p className="m-0 max-w-[46ch] text-[1.07rem] leading-relaxed text-ink-2">
           {withExhibitName(exhibit.description, exhibit.title)}
         </p>
       </div>
-      <div className={`relative aspect-[5/4] overflow-hidden rounded-2xl rounded-tl-[120px] ${accent.tint}`}>
+      <div className={`relative aspect-[5/4] overflow-hidden rounded-[120px_18px_18px_18px] ${accent.tint}`}>
         <Image
           src={exhibit.image}
           alt={exhibit.imageAlt}
@@ -37,9 +39,9 @@ export function ExhibitHero({ exhibit }: { exhibit: ExhibitInfo }) {
           className="object-cover"
         />
         {exhibit.note && (
-          <div className="absolute top-4 right-4 max-w-56 rotate-3 rounded bg-amber-100 px-4 py-3 text-sm leading-snug text-gold-700 shadow-sm">
+          <div className="absolute top-4 right-4 max-w-[14rem] rotate-3 rounded bg-note px-4 py-3 text-sm leading-snug text-[#523d0b] shadow-[0_8px_20px_rgb(66_53_11_/_0.08)]">
             {exhibit.note[0]}
-            <span className="block font-medium">{exhibit.note[1]}</span>
+            <strong className="block font-medium">{exhibit.note[1]}</strong>
           </div>
         )}
       </div>
@@ -48,29 +50,32 @@ export function ExhibitHero({ exhibit }: { exhibit: ExhibitInfo }) {
 }
 
 const tones = {
-  white: "bg-white",
+  white: "bg-paper",
   blue: "bg-blue-50",
-  mist: "bg-gray-100",
+  mist: "bg-mist",
 } as const;
 
-/** A page section: a heading, then content. */
+/** A page section: a heading, an optional short intro on the right, then content. */
 export function Section({
   id,
   title,
+  intro,
   tone = "white",
   children,
 }: {
   id: string;
   title: ReactNode;
+  intro?: ReactNode;
   tone?: keyof typeof tones;
   children: ReactNode;
 }) {
   return (
     <section id={id} className={`${tones[tone]} py-16 md:py-20`} aria-labelledby={`${id}-title`}>
       <div className="wrap">
-        <h2 id={`${id}-title`} className="mb-8">
-          {title}
-        </h2>
+        <div className="mb-8 grid items-end gap-x-10 gap-y-4 md:grid-cols-[minmax(0,1fr)_auto]">
+          <h2 id={`${id}-title`}>{title}</h2>
+          {intro && <div className="max-w-[36ch] text-[0.95rem] text-ink-2">{intro}</div>}
+        </div>
         {children}
       </div>
     </section>

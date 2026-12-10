@@ -17,10 +17,20 @@ const HOLE_RADIUS = 2; // degrees of arc (about 222 km)
 const PREVIEW_AFTER = 3; // strokes before the landing preview switches on
 const FLIGHT_MS = 1600;
 const EARTH_SRC = "/exhibits/global-golf/earth-2048.jpg";
-const COLORS = { shot: "#d69a11", aim: "#8b0028", preview: "rgba(255,255,255,0.85)", rhumb: "#ffffff", green: "#1e7537" };
+const COLORS = {
+  shot: "#d69a11",
+  aim: "#8b0028",
+  preview: "rgba(255,255,255,0.85)",
+  rhumb: "#ffffff",
+  green: "#1e7537",
+};
 
 type Flight = { path: G.LatLon[]; start: number };
-type Surface = { size: number; project: (p: G.LatLon) => { x: number; y: number; visible: boolean }; wrap: boolean };
+type Surface = {
+  size: number;
+  project: (p: G.LatLon) => { x: number; y: number; visible: boolean };
+  wrap: boolean;
+};
 
 const kmText = (deg: number) => {
   const v = G.km(deg);
@@ -227,7 +237,9 @@ export default function Game() {
         ctx.fill();
         ctx.restore();
       }
-      const ballNow = flight ? flight.path[Math.min(flight.path.length - 1, Math.round((flight.path.length - 1) * flightT))] : ball;
+      const ballNow = flight
+        ? flight.path[Math.min(flight.path.length - 1, Math.round((flight.path.length - 1) * flightT))]
+        : ball;
       dot(ballNow, 5, "#ffffff", "#272b30");
     }
   }, [center, ball, target, shots, flight, flightT, holed, previewOn, dist, dir, showRhumb]);
@@ -345,9 +357,14 @@ export default function Game() {
           onChange={(c) => startHole(c, 0)}
           options={COURSES.map((c, i) => ({ value: i, label: c.name }))}
         />
-        <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+        <div className="flex flex-wrap gap-4 text-sm text-ink-2">
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={showRhumb} onChange={(e) => setShowRhumb(e.target.checked)} className="accent-blue" />
+            <input
+              type="checkbox"
+              checked={showRhumb}
+              onChange={(e) => setShowRhumb(e.target.checked)}
+              className="accent-blue"
+            />
             Constant-compass route
           </label>
           <label className="flex items-center gap-2">
@@ -366,10 +383,14 @@ export default function Game() {
         stage={
           <>
             <div className="grid gap-4 sm:grid-cols-2">
-              <figure className="grid gap-2">
-                <figcaption className="flex items-center justify-between text-sm text-gray-600">
+              <figure className="m-0 grid gap-2">
+                <figcaption className="flex items-center justify-between text-sm text-ink-2">
                   <span>Globe</span>
-                  <button type="button" className="text-xs text-blue" onClick={() => setCenter(G.interpolate(ball, target, 0.5))}>
+                  <button
+                    type="button"
+                    className="text-xs text-blue"
+                    onClick={() => setCenter(G.interpolate(ball, target, 0.5))}
+                  >
                     Re-centre
                   </button>
                 </figcaption>
@@ -378,7 +399,7 @@ export default function Game() {
                   tabIndex={0}
                   role="img"
                   aria-label="The globe. Drag, or use the arrow keys, to turn it."
-                  className="aspect-square w-full cursor-grab touch-none rounded-xl bg-blue-950 active:cursor-grabbing"
+                  className="aspect-square w-full cursor-grab touch-none rounded-xl bg-[#0f2a55] active:cursor-grabbing"
                   onPointerDown={onPointerDown}
                   onPointerMove={onPointerMove}
                   onPointerUp={() => (drag.current = null)}
@@ -386,23 +407,21 @@ export default function Game() {
                   onKeyDown={onKey}
                 />
               </figure>
-              <figure className="grid gap-2">
-                <figcaption className="text-sm text-gray-600">
-                  Mercator map
-                </figcaption>
+              <figure className="m-0 grid gap-2">
+                <figcaption className="text-sm text-ink-2">Mercator map</figcaption>
                 <canvas
                   ref={mapRef}
                   role="img"
                   aria-label="Mercator map of the same Earth, showing the ball, the hole and the path of each swing."
-                  className="aspect-square w-full rounded-xl bg-blue-950"
+                  className="aspect-square w-full rounded-xl bg-[#0f2a55]"
                 />
               </figure>
             </div>
 
             {firstHole && (
-              <div className="grid gap-2 rounded-xl bg-gold/15 p-4 text-sm">
-                <p className="font-medium">{T.predictTitle}</p>
-                <p className="text-gray-600">{prediction === null ? T.predictBody : T.predictAfter[prediction]}</p>
+              <div className="grid gap-2 rounded-xl bg-note/60 p-4 text-sm">
+                <p className="m-0 font-medium text-ink">{T.predictTitle}</p>
+                <p className="m-0 text-ink-2">{prediction === null ? T.predictBody : T.predictAfter[prediction]}</p>
                 <Segmented
                   label="Your prediction"
                   value={prediction}
@@ -439,11 +458,19 @@ export default function Game() {
               />
               {holed ? (
                 hole < 8 ? (
-                  <button type="button" onClick={() => startHole(courseIdx, hole + 1)} className="min-h-11 cursor-pointer rounded-lg bg-green px-6 text-sm font-medium text-white">
+                  <button
+                    type="button"
+                    onClick={() => startHole(courseIdx, hole + 1)}
+                    className="min-h-11 cursor-pointer rounded-lg bg-green px-6 text-sm font-medium text-white"
+                  >
                     Next hole →
                   </button>
                 ) : (
-                  <button type="button" onClick={() => startHole(courseIdx, 0)} className="min-h-11 cursor-pointer rounded-lg bg-green px-6 text-sm font-medium text-white">
+                  <button
+                    type="button"
+                    onClick={() => startHole(courseIdx, 0)}
+                    className="min-h-11 cursor-pointer rounded-lg bg-green px-6 text-sm font-medium text-white"
+                  >
                     Play again
                   </button>
                 )
@@ -452,31 +479,39 @@ export default function Game() {
                   type="button"
                   onClick={swing}
                   disabled={!!flight}
-                  className="min-h-11 cursor-pointer rounded-lg bg-burgundy px-7 text-sm font-medium text-white hover:bg-burgundy/90 disabled:opacity-50"
+                  className="min-h-11 cursor-pointer rounded-lg bg-burgundy px-7 text-sm font-medium text-white hover:bg-burgundy-700 disabled:opacity-50"
                 >
                   Swing
                 </button>
               )}
             </div>
-            <p role="status" aria-live="polite" className="text-sm text-gray-600">
+            <p role="status" aria-live="polite" className="m-0 text-sm text-ink-2">
               {status}
             </p>
-            <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
-              <span><span className="text-gold">━</span> your shots (straight on the globe)</span>
-              <span><span className="text-burgundy">━</span> your aim</span>
+            <p className="m-0 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-3">
+              <span>
+                <span className="text-gold">━</span> your shots (straight on the globe)
+              </span>
+              <span>
+                <span className="text-burgundy">━</span> your aim
+              </span>
               {showRhumb && <span>┅ constant compass heading (straight on the map)</span>}
-              <span><span className="text-green">◯</span> the green: within {Math.round(G.km(HOLE_RADIUS))} km</span>
+              <span>
+                <span className="text-green">◯</span> the green: within {Math.round(G.km(HOLE_RADIUS))} km
+              </span>
             </p>
           </>
         }
         findings={
           <>
-            <p className="text-sm text-gray-500">{fmt(T.holeTitle, { n: hole + 1, from: tee.short, to: target.short })}</p>
+            <p className="m-0 text-sm text-ink-3">
+              {fmt(T.holeTitle, { n: hole + 1, from: tee.short, to: target.short })}
+            </p>
             <div className="grid gap-1">
-              <p className="text-xl font-medium tracking-tight">{target.title}</p>
-              <p className="text-xs text-gray-500">{target.place}</p>
-              <p className="text-sm font-medium text-burgundy">{target.idea}</p>
-              <p className="text-sm leading-relaxed text-gray-600">{target.text}</p>
+              <p className="m-0 text-xl font-medium tracking-tight text-[#263c50]">{target.title}</p>
+              <p className="m-0 text-xs text-ink-3">{target.place}</p>
+              <p className="m-0 text-sm font-medium text-burgundy">{target.idea}</p>
+              <p className="m-0 text-sm leading-relaxed text-ink-2">{target.text}</p>
             </div>
             {holed && <Pill>In the hole in {strokes}</Pill>}
             <StatGrid>
@@ -489,13 +524,17 @@ export default function Game() {
                 note={`heading ${Math.round(rh.bearing)}°, ${extra < 0.5 ? "about the same" : `${Math.round(extra)}% longer`}`}
               />
             </StatGrid>
-            <ol className="grid grid-cols-9 gap-1" aria-label="Scorecard: strokes per hole">
+            <ol className="m-0 grid list-none grid-cols-9 gap-1 p-0" aria-label="Scorecard: strokes per hole">
               {locs.slice(1).map((l, i) => (
                 <li
                   key={i}
                   title={`Hole ${i + 1}: ${l.short}`}
                   className={`grid aspect-square place-items-center rounded text-xs tabular-nums ${
-                    i === hole ? "bg-blue text-white" : scores[courseIdx][i] ? "bg-green-50 text-green" : "bg-gray-100 text-gray-500"
+                    i === hole
+                      ? "bg-blue text-white"
+                      : scores[courseIdx][i]
+                        ? "bg-green-50 text-green"
+                        : "bg-mist text-ink-3"
                   }`}
                 >
                   {scores[courseIdx][i] ?? i + 1}

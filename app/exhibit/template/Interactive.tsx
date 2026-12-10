@@ -10,14 +10,7 @@
  */
 
 import { useState } from "react";
-import {
-  LabCard,
-  Pill,
-  Segmented,
-  Slider,
-  Stat,
-  StatGrid,
-} from "@/components";
+import { LabCard, Pill, Segmented, Slider, Stat, StatGrid } from "@/components";
 import { oddNumbers, sum } from "./math";
 
 const COLORS = ["#8b0028", "#d69a11", "#1e7537", "#074785"];
@@ -33,10 +26,10 @@ export default function Interactive() {
     <LabCard
       stage={
         <>
-          <div className="grid gap-2 text-sm text-gray-600">
-            <p>
-              <strong>Predict first:</strong> add up the first
-              few odd numbers. What kind of number do you always get?
+          <div className="grid gap-2 text-sm text-ink-2">
+            <p className="m-0">
+              <strong className="font-medium text-ink">Predict first:</strong> add up the first few odd numbers. What
+              kind of number do you always get?
             </p>
             <Segmented
               label="Your prediction"
@@ -49,8 +42,12 @@ export default function Interactive() {
               ]}
             />
           </div>
-          <div className="mx-auto aspect-square w-full max-w-sm rounded-xl border border-gray-200 bg-blue-50 p-3">
-            <svg viewBox="0 0 100 100" role="img" aria-label={`${n} nested L-shapes of dots forming a ${n} by ${n} square`}>
+          <div className="mx-auto aspect-square w-full max-w-sm rounded-xl border border-line bg-blue-50 p-3">
+            <svg
+              viewBox="0 0 100 100"
+              role="img"
+              aria-label={`${n} nested L-shapes of dots forming a ${n} by ${n} square`}
+            >
               {Array.from({ length: n }, (_, k) =>
                 // The k-th odd number, 2k + 1, is an L-shape wrapping a k-by-k square.
                 Array.from({ length: 2 * k + 1 }, (_, i) => {
@@ -69,19 +66,12 @@ export default function Interactive() {
               )}
             </svg>
           </div>
-          <Slider
-            label="How many odd numbers"
-            min={1}
-            max={12}
-            value={n}
-            onChange={setN}
-            display={n}
-          />
+          <Slider label="How many odd numbers" min={1} max={12} value={n} onChange={setN} display={n} />
         </>
       }
       findings={
         <>
-          <p className="text-lg font-medium">{odds.join(" + ")}</p>
+          <p className="m-0 text-lg font-medium text-ink">{odds.join(" + ")}</p>
           {prediction && (
             <Pill tone={prediction === "square" ? "ok" : "warn"}>
               {prediction === "square" ? "Your prediction holds so far" : "Look at the picture again"}
@@ -93,7 +83,7 @@ export default function Interactive() {
             <Stat label="n × n" value={n * n} note={total === n * n ? "matches the total" : undefined} />
             <Stat label="Next to add" value={2 * n + 1} />
           </StatGrid>
-          <p className="text-xs text-gray-500">
+          <p className="m-0 text-xs text-ink-3">
             Checking twelve cases is evidence, not proof. The picture is the proof: see{" "}
             <a href="#why" className="text-blue">
               Why it works

@@ -27,18 +27,18 @@ export function WhyItWorks({
           <details
             key={n}
             open={n === "1"}
-            className="group rounded-2xl border border-gray-200 bg-white p-5 open:shadow-card"
+            className="group rounded-2xl border border-line bg-paper p-5 open:shadow-[var(--shadow-card)]"
           >
-            <summary className="flex cursor-pointer list-none items-center gap-3 text-lg font-medium">
+            <summary className="flex cursor-pointer list-none items-center gap-3 text-lg font-medium text-ink">
               <span className="inline-grid size-7 place-items-center rounded-full bg-green-50 text-sm text-green">
                 {n}
               </span>
               {label}
-              <span className="ml-auto text-gray-500 transition-transform group-open:rotate-45" aria-hidden="true">
+              <span className="ml-auto text-ink-3 transition-transform group-open:rotate-45" aria-hidden="true">
                 +
               </span>
             </summary>
-            <div className="mt-4 grid gap-3 leading-relaxed text-gray-600">{body}</div>
+            <div className="mt-4 grid gap-3 leading-relaxed text-ink-2">{body}</div>
           </details>
         ))}
       </div>
@@ -65,28 +65,22 @@ export function Panel({
   };
   return (
     <div className={`grid gap-3 rounded-2xl p-5 ${tones[tone]}`}>
-      {label && (
-        <p className="font-medium">{label}</p>
-      )}
-      <div className="grid gap-3 text-sm leading-relaxed text-gray-600">{children}</div>
+      {label && <p className="m-0 font-medium">{label}</p>}
+      <div className="grid gap-3 text-[0.93rem] leading-relaxed text-ink-2">{children}</div>
     </div>
   );
 }
 
 /** A short history: dated milestones with people linked to biographies. */
-export function Timeline({
-  items,
-}: {
-  items: { when: string; who: ReactNode; what: ReactNode }[];
-}) {
+export function Timeline({ items }: { items: { when: string; who: ReactNode; what: ReactNode }[] }) {
   return (
-    <ol className="grid gap-4 border-l-2 border-gray-200 pl-5">
+    <ol className="m-0 grid list-none gap-4 border-l-2 border-line p-0 pl-5">
       {items.map((item, i) => (
         <li key={i} className="relative">
-          <span className="absolute top-1.5 -left-[27px] size-3 rounded-full border-2 border-white bg-blue" />
-          <p className="text-xs font-medium tracking-wide text-blue">{item.when}</p>
-          <p className="text-sm text-gray-600">
-            <strong>{item.who}</strong> {item.what}
+          <span className="absolute top-1.5 -left-[27px] size-3 rounded-full border-2 border-paper bg-blue" />
+          <p className="m-0 text-xs font-medium tracking-wide text-blue">{item.when}</p>
+          <p className="m-0 text-[0.93rem] text-ink-2">
+            <strong className="font-medium text-ink">{item.who}</strong> {item.what}
           </p>
         </li>
       ))}
@@ -105,26 +99,26 @@ export type PonderItem = {
 /** Questions to Ponder, with progressive disclosure: try it → hint → answer. */
 export function Ponder({ items }: { items: PonderItem[] }) {
   return (
-    <ol className="grid gap-4 md:grid-cols-2">
+    <ol className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
       {items.map((item, i) => (
-        <li key={i} className="grid content-start gap-3 rounded-2xl border border-gray-200 bg-white p-5">
-          <p className="flex gap-3 text-lg leading-snug font-medium">
+        <li key={i} className="grid content-start gap-3 rounded-2xl border border-line bg-paper p-5">
+          <p className="m-0 flex gap-3 text-lg leading-snug font-medium text-ink">
             <span className="text-gold" aria-hidden="true">
               ?
             </span>
             <span>{item.question}</span>
           </p>
           {item.tryIt && (
-            <p className="text-sm text-gray-600">
-              <strong className="text-blue">Try it: </strong>
+            <p className="m-0 text-sm text-ink-2">
+              <strong className="font-medium text-blue">Try it: </strong>
               {item.tryIt}
             </p>
           )}
           {item.hint && <Reveal label="Hint">{item.hint}</Reveal>}
           <Reveal label="Answer and reason">{item.answer}</Reveal>
           {item.extension && (
-            <p className="border-t border-gray-200 pt-3 text-sm text-gray-600">
-              <strong className="text-green">Going further: </strong>
+            <p className="m-0 border-t border-line pt-3 text-sm text-ink-2">
+              <strong className="font-medium text-green">Going further: </strong>
               {item.extension}
             </p>
           )}
@@ -136,7 +130,7 @@ export function Ponder({ items }: { items: PonderItem[] }) {
 
 function Reveal({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <details className="group text-sm text-gray-600">
+    <details className="group text-sm text-ink-2">
       <summary className="cursor-pointer font-medium text-blue">
         <span className="group-open:hidden">Show {label.toLowerCase()}</span>
         <span className="hidden group-open:inline">{label}</span>

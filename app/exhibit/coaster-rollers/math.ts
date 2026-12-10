@@ -140,7 +140,9 @@ export function perimeter(pts: Point[]): number {
 export function toPath(pts: Point[], ox = 0, oy = 0, scale = 1, flipY = true): string {
   return (
     pts
-      .map(([x, y], i) => `${i ? "L" : "M"}${(ox + x * scale).toFixed(2)} ${(oy + (flipY ? -y : y) * scale).toFixed(2)}`)
+      .map(
+        ([x, y], i) => `${i ? "L" : "M"}${(ox + x * scale).toFixed(2)} ${(oy + (flipY ? -y : y) * scale).toFixed(2)}`,
+      )
       .join("") + "Z"
   );
 }

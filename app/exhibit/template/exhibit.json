@@ -5,10 +5,7 @@
   "accent": "blue",
   "image": "/exhibits/template/thumbnail.svg",
   "imageAlt": "Dots arranged in nested L-shapes that build a square",
-  "note": [
-    "1 + 3 + 5 + 7 = 16.",
-    "Always a square?"
-  ],
+  "note": ["1 + 3 + 5 + 7 = 16.", "Always a square?"],
   "status": "draft",
   "listed": false
 }

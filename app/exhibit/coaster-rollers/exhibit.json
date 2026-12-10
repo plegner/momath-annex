@@ -5,10 +5,7 @@
   "accent": "burgundy",
   "image": "/exhibits/coaster-rollers/thumbnail.svg",
   "imageAlt": "A board resting level on four curved-triangle rollers, each turned to a different angle",
-  "note": [
-    "Three corners each.",
-    "Not one bump."
-  ],
+  "note": ["Three corners each.", "Not one bump."],
   "status": "live",
   "order": 10
 }

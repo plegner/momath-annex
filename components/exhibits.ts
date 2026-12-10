@@ -20,19 +20,16 @@ export type ExhibitMeta = ExhibitInfo & {
 
 const EXHIBIT_DIR = path.join(process.cwd(), "app", "exhibit");
 
-export async function getExhibits({
-  includeUnlisted = false,
-}: { includeUnlisted?: boolean } = {}): Promise<ExhibitMeta[]> {
+export async function getExhibits({ includeUnlisted = false }: { includeUnlisted?: boolean } = {}): Promise<
+  ExhibitMeta[]
+> {
   "use cache";
   const entries = await readdir(EXHIBIT_DIR, { withFileTypes: true });
   const metas: ExhibitMeta[] = [];
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
     try {
-      const raw = await readFile(
-        path.join(EXHIBIT_DIR, entry.name, "exhibit.json"),
-        "utf8",
-      );
+      const raw = await readFile(path.join(EXHIBIT_DIR, entry.name, "exhibit.json"), "utf8");
       const meta = JSON.parse(raw) as ExhibitInfo;
       metas.push({ ...meta, slug: entry.name });
     } catch {
@@ -41,8 +38,5 @@ export async function getExhibits({
   }
   return metas
     .filter((m) => includeUnlisted || m.listed !== false)
-    .sort(
-      (a, b) =>
-        (a.order ?? 100) - (b.order ?? 100) || a.title.localeCompare(b.title),
-    );
+    .sort((a, b) => (a.order ?? 100) - (b.order ?? 100) || a.title.localeCompare(b.title));
 }

@@ -3,10 +3,7 @@
 export type BrandColor = "burgundy" | "gold" | "green" | "blue";
 
 /** Tailwind classes for each brand colour, so exhibits never hand-pick hex values. */
-export const accentClasses: Record<
-  BrandColor,
-  { text: string; tint: string }
-> = {
+export const accentClasses: Record<BrandColor, { text: string; tint: string }> = {
   burgundy: {
     text: "text-burgundy",
     tint: "bg-burgundy-50",

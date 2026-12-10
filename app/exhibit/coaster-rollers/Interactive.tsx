@@ -1,14 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  LabCard,
-  Pill,
-  Segmented,
-  Slider,
-  Stat,
-  StatGrid,
-} from "@/components";
+import { LabCard, Pill, Segmented, Slider, Stat, StatGrid } from "@/components";
 import {
   WIDTH_MM,
   heightAt,
@@ -96,38 +89,56 @@ export default function Interactive() {
             label="Roller shape"
             value={shape}
             onChange={chooseShape}
-            options={(Object.keys(SHAPES) as ShapeId[]).map((id) => ({ value: id, label: SHAPES[id].name }))}
+            options={(Object.keys(SHAPES) as ShapeId[]).map((id) => ({
+              value: id,
+              label: SHAPES[id].name,
+            }))}
           />
-          <svg
-            viewBox="0 0 600 290"
-            className="w-full rounded-xl border border-gray-200 bg-linear-to-br from-white to-blue-50"
-            role="img"
-            aria-label={`Three ${info.name.toLowerCase()} rollers turned ${Math.round(angle)} degrees, holding a board ${h.toFixed(1)} millimetres above the floor`}
-          >
-            <line x1="20" x2="535" y1={levelLine} y2={levelLine} className="stroke-gray-500" strokeDasharray="3 6" />
-            <text x="580" y={levelLine + 4} fontSize="11" className="fill-gray-500" textAnchor="end">
-              40 mm
-            </text>
-            <rect x="50" y={boardBottom - 14} width="480" height="14" rx="3" className="fill-burgundy" />
-            {ROLLERS.map((cx) => {
-              const r = rotate(pts, rad);
-              const oy = FLOOR + lo * SCALE;
-              const mark = r[0];
-              return (
-                <g key={cx}>
-                  <path d={toPath(r, cx, oy, SCALE)} className="fill-blue/15 stroke-blue" strokeWidth="2.5" strokeLinejoin="round" />
-                  <circle cx={cx + mark[0] * SCALE} cy={oy - mark[1] * SCALE} r="4.5" className="fill-gold stroke-white" strokeWidth="1.5" />
-                </g>
-              );
-            })}
-            <rect x="0" y={FLOOR} width="600" height="40" className="fill-blue/15" />
-            <line x1="0" x2="600" y1={FLOOR} y2={FLOOR} className="stroke-gray-800" strokeWidth="2.5" />
-          </svg>
+          <div className="rounded-xl border border-line bg-gradient-to-br from-paper to-blue-50">
+            <svg
+              viewBox="0 0 600 290"
+              className="block w-full"
+              role="img"
+              aria-label={`Three ${info.name.toLowerCase()} rollers turned ${Math.round(angle)} degrees, holding a board ${h.toFixed(1)} millimetres above the floor`}
+            >
+              <line x1="20" x2="535" y1={levelLine} y2={levelLine} stroke="#74808a" strokeDasharray="3 6" />
+              <text x="580" y={levelLine + 4} fontSize="11" fill="#74808a" textAnchor="end">
+                40 mm
+              </text>
+              <rect x="50" y={boardBottom - 14} width="480" height="14" rx="3" fill="#8b0028" />
+              {ROLLERS.map((cx) => {
+                const r = rotate(pts, rad);
+                const oy = FLOOR + lo * SCALE;
+                const mark = r[0];
+                return (
+                  <g key={cx}>
+                    <path
+                      d={toPath(r, cx, oy, SCALE)}
+                      fill="rgb(7 71 133 / 0.14)"
+                      stroke="#074785"
+                      strokeWidth="2.5"
+                      strokeLinejoin="round"
+                    />
+                    <circle
+                      cx={cx + mark[0] * SCALE}
+                      cy={oy - mark[1] * SCALE}
+                      r="4.5"
+                      fill="#d69a11"
+                      stroke="#fff"
+                      strokeWidth="1.5"
+                    />
+                  </g>
+                );
+              })}
+              <rect x="0" y={FLOOR} width="600" height="40" fill="#d5e0e9" />
+              <line x1="0" x2="600" y1={FLOOR} y2={FLOOR} stroke="#263c50" strokeWidth="2.5" />
+            </svg>
+          </div>
           <div className="flex flex-wrap items-end gap-4">
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              className="min-h-10 cursor-pointer rounded-lg bg-blue px-5 text-sm font-medium text-white hover:bg-blue/90"
+              className="min-h-10 cursor-pointer rounded-lg bg-blue px-5 text-sm font-medium text-white hover:bg-blue-700"
             >
               {playing ? "Pause" : "Play"}
             </button>
@@ -144,22 +155,36 @@ export default function Interactive() {
               display={`${Math.round(angle)}°`}
             />
           </div>
-          <svg viewBox="0 0 600 120" className="w-full rounded-lg border border-gray-200 bg-white" role="img" aria-label={`Graph of board height: between ${minH.toFixed(1)} and ${maxH.toFixed(1)} millimetres`}>
-            <line x1="0" x2="600" y1={gy(40)} y2={gy(40)} className="stroke-gray-200" />
-            <path d={graph} className="fill-none stroke-burgundy" strokeWidth="2.5" />
-            <line x1={(angle / 360) * 600} x2={(angle / 360) * 600} y1="0" y2="120" className="stroke-blue" strokeDasharray="4 4" />
-            <circle cx={(angle / 360) * 600} cy={gy(h)} r="5" className="fill-blue stroke-white" strokeWidth="1.5" />
-          </svg>
+          <div>
+            <svg
+              viewBox="0 0 600 120"
+              className="block w-full rounded-lg border border-line bg-paper"
+              role="img"
+              aria-label={`Graph of board height: between ${minH.toFixed(1)} and ${maxH.toFixed(1)} millimetres`}
+            >
+              <line x1="0" x2="600" y1={gy(40)} y2={gy(40)} stroke="#dce4e9" />
+              <path d={graph} fill="none" stroke="#8b0028" strokeWidth="2.5" />
+              <line
+                x1={(angle / 360) * 600}
+                x2={(angle / 360) * 600}
+                y1="0"
+                y2="120"
+                stroke="#074785"
+                strokeDasharray="4 4"
+              />
+              <circle cx={(angle / 360) * 600} cy={gy(h)} r="5" fill="#074785" stroke="#fff" strokeWidth="1.5" />
+            </svg>
+          </div>
         </>
       }
       findings={
         <>
-          <p className="text-2xl font-medium tracking-tight">{info.name}</p>
+          <p className="m-0 text-2xl font-medium tracking-tight text-[#263c50]">{info.name}</p>
           {prediction === null ? (
             <div className="grid gap-2">
-              <p className="text-sm">
-                <strong>Predict first:</strong> as these rollers turn, will
-                the board rise and fall, or stay level?
+              <p className="m-0 text-sm text-ink">
+                <strong className="font-medium">Predict first:</strong> as these rollers turn, will the board rise and
+                fall, or stay level?
               </p>
               <Segmented
                 label="Your prediction"
@@ -176,13 +201,13 @@ export default function Interactive() {
               <Pill tone={constant ? "ok" : "warn"}>
                 {constant ? "Stays level" : `Bobs by ${(maxH - minH).toFixed(1)} mm`}
               </Pill>
-              <p className="text-sm text-gray-600">
+              <p className="m-0 text-sm text-ink-2">
                 {correct ? "You predicted it. " : "Not what you predicted. "}
                 {info.explain}
               </p>
             </>
           ) : (
-            <p className="text-sm text-gray-600">Watch the board while the rollers turn…</p>
+            <p className="m-0 text-sm text-ink-2">Watch the board while the rollers turn…</p>
           )}
           <StatGrid>
             <Stat label="Gap now" value={`${h.toFixed(2)} mm`} warn={!constant} />
@@ -192,11 +217,15 @@ export default function Interactive() {
               note={`${minH.toFixed(1)} to ${maxH.toFixed(1)} mm`}
             />
             <Stat label="Perimeter" value={`${per.toFixed(1)} mm`} />
-            <Stat label={<span className="normal-case">π × 40 mm</span>} value={`${(Math.PI * WIDTH_MM).toFixed(1)} mm`} note={constant ? "the same: see Barbier" : "different"} />
+            <Stat
+              label={<span className="normal-case">π × 40 mm</span>}
+              value={`${(Math.PI * WIDTH_MM).toFixed(1)} mm`}
+              note={constant ? "the same: see Barbier" : "different"}
+            />
           </StatGrid>
-          <p className="text-xs text-gray-500">
-            Measured from the drawn shape at 1° steps. Here the rollers turn in place; in the exhibit
-            they roll along under the ride.
+          <p className="m-0 text-xs text-ink-3">
+            Measured from the drawn shape at 1° steps. Here the rollers turn in place; in the exhibit they roll along
+            under the ride.
           </p>
         </>
       }
