@@ -1,0 +1,14 @@
+{
+  "title": "Global Golf",
+  "tagline": "Which way is Beijing?",
+  "description": "On a flat map it lies due west of New York. Hit a golf ball that way on a globe and you miss by thousands of kilometres. Find out why with Global Golf, inspired by the exhibit at MoMath, then play your way around the world.",
+  "accent": "blue",
+  "image": "/exhibits/global-golf/hero-great-circle.jpg",
+  "imageAlt": "A globe seen from above the North Atlantic. A yellow line runs from New York almost straight over the Arctic to a flag at Beijing. A dashed white line between the same cities follows the 40th parallel the long way round.",
+  "note": [
+    "Straight on the globe.",
+    "Curved on the map."
+  ],
+  "status": "live",
+  "order": 20
+}

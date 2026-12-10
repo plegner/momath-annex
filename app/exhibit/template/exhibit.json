@@ -1,0 +1,14 @@
+{
+  "title": "Exhibit Template",
+  "tagline": "What do the odd numbers add up to?",
+  "description": "Replace this with one to three sentences that set up a surprise. Mentions of Exhibit Template are italicised automatically. End on the question visitors will answer for themselves.",
+  "accent": "blue",
+  "image": "/exhibits/template/thumbnail.svg",
+  "imageAlt": "Dots arranged in nested L-shapes that build a square",
+  "note": [
+    "1 + 3 + 5 + 7 = 16.",
+    "Always a square?"
+  ],
+  "status": "draft",
+  "listed": false
+}

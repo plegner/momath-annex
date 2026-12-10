@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * MoMath Digital Annex design tokens: the four brand colours and their pale
+ * tints. Everything else uses Tailwind's defaults (gray for text and lines).
+ */
+@theme {
+  --color-burgundy: #8b0028;
+  --color-burgundy-50: #f7e9ed;
+  --color-gold: #d69a11;
+  --color-gold-50: #fcf5e5;
+  --color-gold-700: #876000; /* gold dark enough for text */
+  --color-green: #1e7537;
+  --color-green-50: #edf5ef;
+  --color-blue: #074785;
+  --color-blue-50: #edf3f8;
+
+  /* Gotham is loaded with next/font/local in app/layout.tsx. */
+  --font-sans: var(--font-gotham), var(--font-momath-symbols), Arial, sans-serif;
+
+  --text-2xs: 0.625rem;
+  --shadow-card: 0 18px 48px rgb(18 59 98 / 0.06);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  h1,
+  h2 {
+    @apply font-medium tracking-tight text-balance;
+  }
+  h1 {
+    @apply text-4xl sm:text-5xl lg:text-6xl;
+  }
+  h2 {
+    @apply text-3xl lg:text-4xl;
+  }
+  b,
+  strong {
+    @apply font-medium text-gray-800;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5;
+}
+
+/* The four-colour MoMath rule. */
+@utility momath-rule {
+  background: linear-gradient(
+    90deg,
+    var(--color-burgundy) 0 25%,
+    var(--color-gold) 25% 50%,
+    var(--color-green) 50% 75%,
+    var(--color-blue) 75%
+  );
 }

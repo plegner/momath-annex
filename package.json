@@ -1,12 +1,12 @@
 {
-  "name": "digital-annex",
+  "name": "momath-annex",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "digital-annex/node_modules/.bin/next dev",
-    "build": "digital-annex/node_modules/.bin/next build",
-    "start": "digital-annex/node_modules/.bin/next start",
-    "lint": "digital-annex/node_modules/.bin/eslint"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
   },
   "dependencies": {
     "next": "16.5.0",

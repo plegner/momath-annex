@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<img src="public/brand/annex-logo.svg" alt="MoMath Digital Annex" width="240">
 
-## Getting Started
+# MoMath Digital Annex
 
-First, run the development server:
+Interactive digital exhibits from the National Museum of Mathematics in New York. **Private concept preview!**
+
+## Getting started
+
+You need Node.js 20.9 or later. Start a local development server with these two commands:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+All exhibits live in a folder in the `app/exhibit` directory. To add a new exhibit, simply copy the `template` folder. Any illustrations for that exhibit (e.g. the thumbnail image) should go in the corresponding folder in `public/exhibits`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every exhibit folder needs to contain at least these two files:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* `exhibit.json`: title, tagline, description, accent, image, note, status: drives the hero, tile and metadata
+* `page.tsx`: the HTML page, composed from shared sections, and using lots of shared components
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Use [PROMPT.md](PROMPT.md) to generate new exhibits using AI agents, including the full editorial, pedagogical and design brief.
