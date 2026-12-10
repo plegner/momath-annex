@@ -68,7 +68,7 @@ export default function TemplateExhibit() {
               tryIt: "Set the slider to a few values and look for the rule before you calculate.",
               hint: "How many dots along each side of the square?",
               answer: (
-                <p className="m-0">
+                <p>
                   10,000. The first <Eq>n</Eq> odd numbers make an <Eq>n × n</Eq> square, so 100 of them make{" "}
                   <Eq>100² = 10,000</Eq>.
                 </p>
@@ -78,7 +78,7 @@ export default function TemplateExhibit() {
             {
               question: "Is every square number a sum of consecutive odd numbers starting at 1?",
               answer: (
-                <p className="m-0">
+                <p>
                   Yes. Peel the L-shapes off any <Eq>n × n</Eq> square, outermost first: their sizes are <Eq>2n − 1</Eq>
                   , <Eq>2n − 3</Eq>, …, <Eq>1</Eq>.
                 </p>
@@ -92,19 +92,19 @@ export default function TemplateExhibit() {
       <Section id="why" title="Why it works" tone="mist">
         <WhyItWorks
           intuition={
-            <p className="m-0">
+            <p>
               Each new odd number wraps an L-shape around the square you already have, and makes it one bigger in each
               direction.
             </p>
           }
           mechanism={
-            <p className="m-0">
+            <p>
               Going from a <Eq>k × k</Eq> square to a <Eq>(k + 1) × (k + 1)</Eq> square adds{" "}
               <Eq>(k + 1)² − k² = 2k + 1</Eq> dots: exactly the next odd number.
             </p>
           }
           deeper={
-            <p className="m-0">
+            <p>
               This is a proof by induction in pictures. The same idea, adding a layer and counting it, gives formulas
               for triangle numbers, cubes and higher-dimensional shapes.
             </p>
@@ -112,7 +112,7 @@ export default function TemplateExhibit() {
           aside={
             <>
               <Panel label="Evidence or proof?">
-                <p className="m-0">
+                <p>
                   The slider checks twelve cases. The L-shape argument covers every case at once. Keep that distinction
                   visible in every exhibit.
                 </p>
@@ -144,8 +144,8 @@ export default function TemplateExhibit() {
       <Section id="educators" title="For educators & families">
         <div className="grid gap-5 md:grid-cols-2">
           <MakeCard title="Build squares from L-shapes">
-            <p className="m-0">Classroom investigation · ages 9+ · 20 minutes</p>
-            <p className="m-0">
+            <p>Classroom investigation · ages 9+ · 20 minutes</p>
+            <p>
               One excellent investigation beats many overlapping lesson formats. Describe it here, with curriculum
               connections and a common misconception to listen for.
             </p>
@@ -153,9 +153,9 @@ export default function TemplateExhibit() {
           <MakeCard
             title="Placeholder product concept"
             badge={<ConceptBadge>Product concept</ConceptBadge>}
-            tone="gold"
+            tone="yellow"
           >
-            <p className="m-0">
+            <p>
               Only include a product when it has a genuine mathematical connection. Label concepts clearly and send real
               purchases to the MoMath store.
             </p>

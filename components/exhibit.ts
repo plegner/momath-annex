@@ -6,13 +6,13 @@ import type { BrandColor } from "./brand";
  * hero, its landing-page tile and its page metadata. Client-safe: no fs.
  */
 export type ExhibitInfo = {
-  /** Exhibit name: the page title. Rendered in italics wherever it appears. */
+  /** Exhibit name: the page title. */
   title: string;
   /** The inviting question or hook, shown under the title and on the tile. */
   tagline: string;
-  /** One to three sentences that set up the surprise. Used in the hero, on the tile and as the meta description. Mentions of the title are italicised automatically. */
+  /** One to three sentences that set up the surprise. Used in the hero, on the tile and as the meta description. */
   description: string;
-  /** Accent colour: "burgundy" | "gold" | "green" | "blue". */
+  /** Accent colour: "red" | "yellow" | "green" | "blue". */
   accent: BrandColor;
   /** Path under /public: the hero image and landing tile. */
   image: string;

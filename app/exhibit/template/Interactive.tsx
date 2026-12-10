@@ -26,10 +26,9 @@ export default function Interactive() {
     <LabCard
       stage={
         <>
-          <div className="grid gap-2 text-sm text-ink-2">
-            <p className="m-0">
-              <strong className="font-medium text-ink">Predict first:</strong> add up the first few odd numbers. What
-              kind of number do you always get?
+          <div className="grid gap-2 text-sm text-gray-600">
+            <p>
+              <strong>Predict first:</strong> add up the first few odd numbers. What kind of number do you always get?
             </p>
             <Segmented
               label="Your prediction"
@@ -42,7 +41,7 @@ export default function Interactive() {
               ]}
             />
           </div>
-          <div className="mx-auto aspect-square w-full max-w-sm rounded-xl border border-line bg-blue-50 p-3">
+          <div className="mx-auto aspect-square w-full max-w-sm rounded-xl border border-gray-200 bg-blue-50 p-3">
             <svg
               viewBox="0 0 100 100"
               role="img"
@@ -71,7 +70,7 @@ export default function Interactive() {
       }
       findings={
         <>
-          <p className="m-0 text-lg font-medium text-ink">{odds.join(" + ")}</p>
+          <p className="text-lg font-medium">{odds.join(" + ")}</p>
           {prediction && (
             <Pill tone={prediction === "square" ? "ok" : "warn"}>
               {prediction === "square" ? "Your prediction holds so far" : "Look at the picture again"}
@@ -83,7 +82,7 @@ export default function Interactive() {
             <Stat label="n × n" value={n * n} note={total === n * n ? "matches the total" : undefined} />
             <Stat label="Next to add" value={2 * n + 1} />
           </StatGrid>
-          <p className="m-0 text-xs text-ink-3">
+          <p className="text-xs text-gray-500">
             Checking twelve cases is evidence, not proof. The picture is the proof: see{" "}
             <a href="#why" className="text-blue">
               Why it works

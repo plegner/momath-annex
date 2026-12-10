@@ -30,7 +30,7 @@ export function TopicNav({ items }: { items: { href: string; label: string }[] }
   }, [items]);
 
   return (
-    <nav aria-label="On this page" className="sticky top-2 z-30 border-y border-line bg-paper/95 backdrop-blur">
+    <nav aria-label="On this page" className="sticky top-2 z-30 border-y border-gray-200 bg-white/95 backdrop-blur">
       <div className="wrap flex gap-5 overflow-x-auto text-sm">
         {items.map((item) => {
           const isActive = active === item.href.slice(1);
@@ -40,7 +40,7 @@ export function TopicNav({ items }: { items: { href: string; label: string }[] }
               href={item.href}
               aria-current={isActive ? "location" : undefined}
               className={`shrink-0 border-b-2 py-3 transition-colors ${
-                isActive ? "border-blue font-bold text-blue" : "border-transparent text-ink-2 hover:text-blue"
+                isActive ? "border-blue font-medium text-blue" : "border-transparent text-gray-600 hover:text-blue"
               }`}
             >
               {item.label}

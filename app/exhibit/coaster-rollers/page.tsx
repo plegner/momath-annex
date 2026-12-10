@@ -57,10 +57,10 @@ export default function CoasterRollers() {
             {
               question: "Could you put an axle through the middle of a Reuleaux triangle and use it as a wheel?",
               tryIt:
-                "Pick the Reuleaux triangle and watch the gold dot near a corner. Where is the centre when a corner points down?",
+                "Pick the Reuleaux triangle and watch the yellow dot near a corner. Where is the centre when a corner points down?",
               hint: "Compare the distance from the centre to a corner with the distance from the centre to the middle of an arc.",
               answer: (
-                <p className="m-0">
+                <p>
                   No. The centre is about 23.1 mm from each corner but only 16.9 mm from the middle of each arc, so an
                   axle through it would bob by about 6.2 mm. Constant width keeps the <em>gap</em> fixed, not the
                   centre. That is why the exhibit carries the ride on top of the rollers instead of on axles.
@@ -71,7 +71,7 @@ export default function CoasterRollers() {
               question: "Every constant-width roller in the lab has the same perimeter. Coincidence?",
               tryIt: "Compare the Perimeter readout for the circle and the two Reuleaux shapes.",
               answer: (
-                <p className="m-0">
+                <p>
                   No. Barbier&rsquo;s theorem (1860) says every curve of constant width <Eq>w</Eq> has perimeter{" "}
                   <Eq>πw</Eq>, exactly like a circle of diameter <Eq>w</Eq>.
                 </p>
@@ -83,7 +83,7 @@ export default function CoasterRollers() {
               question: "Why is there no Reuleaux square?",
               hint: "In a square, what lies directly opposite a corner?",
               answer: (
-                <p className="m-0">
+                <p>
                   The construction draws each side as an arc centred on the opposite corner. With an even number of
                   corners, a corner sits opposite another corner instead of a side, so the arcs cannot join up. Regular
                   Reuleaux polygons always have an odd number of sides.
@@ -93,7 +93,7 @@ export default function CoasterRollers() {
             {
               question: "Of all shapes of width 40 mm, which encloses the least area?",
               answer: (
-                <p className="m-0">
+                <p>
                   The Reuleaux triangle: its area is <Eq>(π − √3) w² / 2 ≈ 0.705 w²</Eq>, against{" "}
                   <Eq>π w² / 4 ≈ 0.785 w²</Eq> for the circle, which encloses the most. This is the Blaschke–Lebesgue
                   theorem.
@@ -108,33 +108,32 @@ export default function CoasterRollers() {
         <WhyItWorks
           intuition={
             <>
-              <p className="m-0">
+              <p>
                 The floor and the board are two parallel lines squeezing the roller. The gap between them is the
-                roller&rsquo;s <strong className="font-medium text-ink">width</strong> in the up-down direction. If that
-                width is the same at every angle, the board cannot move up or down, whatever the shape looks like.
+                roller&rsquo;s <strong>width</strong> in the up-down direction. If that width is the same at every
+                angle, the board cannot move up or down, whatever the shape looks like.
               </p>
-              <p className="m-0">
-                A shape whose width is the same in every direction is called a{" "}
-                <strong className="font-medium text-ink">shape of constant width</strong>. The circle is one. The
-                Reuleaux triangle is another.
+              <p>
+                A shape whose width is the same in every direction is called a <strong>shape of constant width</strong>.
+                The circle is one. The Reuleaux triangle is another.
               </p>
             </>
           }
           mechanism={
             <>
-              <p className="m-0">
+              <p>
                 Build a Reuleaux triangle from an equilateral triangle with sides <Eq>w</Eq>: replace each side with an
                 arc of radius <Eq>w</Eq> centred on the opposite corner.
               </p>
-              <p className="m-0">
-                <strong className="font-medium text-ink">Proof sketch.</strong> Squeeze the shape between two parallel
-                lines in any direction. At least one of them touches an arc (or the end of one). The radius from that
-                arc&rsquo;s centre corner to the touching point meets the line at right angles, so it points straight
-                across to the other line. Every point of the shape lies within <Eq>w</Eq> of that corner, so nothing
-                reaches past the corner: the second line touches the shape there. The gap is the radius, exactly{" "}
-                <Eq>w</Eq>, and the argument works for every direction.
+              <p>
+                <strong>Proof sketch.</strong> Squeeze the shape between two parallel lines in any direction. At least
+                one of them touches an arc (or the end of one). The radius from that arc&rsquo;s centre corner to the
+                touching point meets the line at right angles, so it points straight across to the other line. Every
+                point of the shape lies within <Eq>w</Eq> of that corner, so nothing reaches past the corner: the second
+                line touches the shape there. The gap is the radius, exactly <Eq>w</Eq>, and the argument works for
+                every direction.
               </p>
-              <p className="m-0 text-sm">
+              <p className="text-sm">
                 The lab measured the gap at 360 angles. That is evidence. The argument above covers every angle at once:
                 that is proof.
               </p>
@@ -142,12 +141,12 @@ export default function CoasterRollers() {
           }
           deeper={
             <>
-              <p className="m-0">
+              <p>
                 Describe a convex shape by its support function <Eq>h(θ)</Eq>: how far its edge reaches in direction{" "}
                 <Eq>θ</Eq>. Constant width means <Eq>h(θ) + h(θ + π) = w</Eq> for all <Eq>θ</Eq>. Integrating around the
                 circle gives Barbier&rsquo;s theorem: perimeter <Eq>= πw</Eq>.
               </p>
-              <p className="m-0">
+              <p>
                 In three dimensions the ride needs solids of constant width. Spinning a Reuleaux triangle about its axis
                 of symmetry gives one; Meissner&rsquo;s tetrahedra, built from a regular tetrahedron with three edges
                 rounded, are others. Which solid of constant width has the least volume is still an open problem.
@@ -164,28 +163,27 @@ export default function CoasterRollers() {
                   role="img"
                   aria-label="A Reuleaux triangle between two horizontal lines. A dashed radius from the top corner to the bottom arc is exactly the width."
                 >
-                  <line x1="20" x2="280" y1={top[1]} y2={top[1]} stroke="#1e7537" strokeWidth="2" />
-                  <line x1="20" x2="280" y1={bottomY} y2={bottomY} stroke="#1e7537" strokeWidth="2" />
+                  <line x1="20" x2="280" y1={top[1]} y2={top[1]} className="stroke-green" strokeWidth="2" />
+                  <line x1="20" x2="280" y1={bottomY} y2={bottomY} className="stroke-green" strokeWidth="2" />
                   <path
                     d={`M${corners.map((c) => c.join(" ")).join("L")}Z`}
-                    fill="none"
-                    stroke="#92aa99"
+                    className="fill-none stroke-green/50"
                     strokeDasharray="3 4"
                   />
-                  <path d={toPath(pts, cx, cy, S)} fill="rgb(7 71 133 / 0.12)" stroke="#074785" strokeWidth="2.5" />
+                  <path d={toPath(pts, cx, cy, S)} className="fill-blue/10 stroke-blue" strokeWidth="2.5" />
                   <line
                     x1={top[0]}
                     x2={top[0]}
                     y1={top[1]}
                     y2={bottomY}
-                    stroke="#8b0028"
+                    className="stroke-red"
                     strokeWidth="2"
                     strokeDasharray="6 4"
                   />
                   {corners.map((c, i) => (
-                    <circle key={i} cx={c[0]} cy={c[1]} r="4" fill="#074785" />
+                    <circle key={i} cx={c[0]} cy={c[1]} r="4" className="fill-blue" />
                   ))}
-                  <text x={top[0] + 8} y={(top[1] + bottomY) / 2} fontSize="13" fill="#8b0028">
+                  <text x={top[0] + 8} y={(top[1] + bottomY) / 2} fontSize="13" className="fill-red">
                     w
                   </text>
                 </svg>
@@ -249,8 +247,8 @@ export default function CoasterRollers() {
       <Section id="make" title="For educators & families">
         <div className="grid gap-5 md:grid-cols-2">
           <MakeCard title="Draw a Reuleaux triangle with a compass">
-            <p className="m-0">One compass, some card, two books. About 20 minutes; ages 8+ with an adult.</p>
-            <ol className="m-0 grid gap-1.5 pl-5">
+            <p>One compass, some card, two books. About 20 minutes; ages 8+ with an adult.</p>
+            <ol className="grid gap-1.5 pl-5">
               <li>Draw an equilateral triangle with sides of 6 cm on thin card.</li>
               <li>Set the compass to 6 cm. Put the point on one corner and draw the arc joining the other two.</li>
               <li>Repeat from the other two corners, then cut out the shape.</li>
@@ -260,17 +258,17 @@ export default function CoasterRollers() {
             </ol>
           </MakeCard>
           <MakeCard title="Width is not the same as radius" tone="blue">
-            <p className="m-0">
-              <strong className="font-medium text-ink">Connections:</strong> compass constructions, circles and arcs,
-              measuring perimeter, convincing argument versus checking cases.
+            <p>
+              <strong>Connections:</strong> compass constructions, circles and arcs, measuring perimeter, convincing
+              argument versus checking cases.
             </p>
-            <p className="m-0">
-              <strong className="font-medium text-ink">Misconception to listen for:</strong> &ldquo;it rolls smoothly,
-              so it must work as a wheel.&rdquo; The centre bobs; see the first question to ponder.
+            <p>
+              <strong>Misconception to listen for:</strong> &ldquo;it rolls smoothly, so it must work as a wheel.&rdquo;
+              The centre bobs; see the first question to ponder.
             </p>
-            <p className="m-0">
-              <strong className="font-medium text-ink">Ask:</strong> What changed as the roller turned, and what stayed
-              the same? Can you find a shape we haven&rsquo;t tried that also keeps the board level?
+            <p>
+              <strong>Ask:</strong> What changed as the roller turned, and what stayed the same? Can you find a shape we
+              haven&rsquo;t tried that also keeps the board level?
             </p>
           </MakeCard>
         </div>

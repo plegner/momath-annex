@@ -1,91 +1,58 @@
 @import "tailwindcss";
 
 /*
- * MoMath Digital Annex design tokens.
- * Every exhibit uses these through Tailwind utilities such as
- * `text-burgundy`, `bg-blue-50`, `font-sans` and `border-line`.
- * Change brand values here, never inside an exhibit.
+ * MoMath Digital Annex design tokens: the four brand colours and their pale
+ * tints. Everything else uses Tailwind's defaults (gray for text and lines).
  */
 @theme {
-  /* The four MoMath colours. */
-  --color-burgundy: #8b0028;
-  --color-burgundy-700: #65001d;
-  --color-burgundy-50: #f7e9ed;
-  --color-gold: #d69a11;
-  --color-gold-700: #876000;
-  --color-gold-50: #fcf5e5;
+  --color-red: #8b0028;
+  --color-red-50: #f7e9ed;
+  --color-yellow: #d69a11;
+  --color-yellow-50: #fcf5e5;
+  --color-yellow-700: #876000; /* yellow dark enough for text */
   --color-green: #1e7537;
   --color-green-50: #edf5ef;
   --color-blue: #074785;
-  --color-blue-700: #05325e;
   --color-blue-50: #edf3f8;
 
-  /* Neutrals. */
-  --color-ink: #272b30;
-  --color-ink-2: #5c6670;
-  --color-ink-3: #74808a;
-  --color-line: #dce4e9;
-  --color-paper: #ffffff;
-  --color-mist: #f5f6f7;
-  --color-note: #f7e7bc;
-
   /* Gotham is loaded with next/font/local in app/layout.tsx. */
-  --font-sans: var(--font-gotham), var(--font-momath-symbols), Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-gotham), var(--font-momath-symbols), Arial, sans-serif;
 
-  --radius-card: 18px;
+  --text-2xs: 0.625rem;
   --shadow-card: 0 18px 48px rgb(18 59 98 / 0.06);
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-  body {
-    @apply bg-paper font-sans text-ink antialiased;
-    font-synthesis: none;
-  }
   h1,
   h2 {
-    @apply m-0 font-medium tracking-[-0.03em] text-balance text-ink;
+    @apply font-medium tracking-tight text-balance;
   }
   h1 {
-    @apply text-[clamp(2.5rem,6vw,4rem)] leading-[1.03];
+    @apply text-4xl sm:text-5xl lg:text-6xl;
   }
   h2 {
-    @apply text-[clamp(1.9rem,4vw,2.7rem)] leading-[1.08];
+    @apply text-3xl lg:text-4xl;
   }
-  button,
-  input,
-  select,
-  textarea {
-    font: inherit;
+  b,
+  strong {
+    @apply font-medium text-gray-800;
   }
   :focus-visible {
-    outline: 2px solid var(--color-blue);
-    outline-offset: 2px;
-  }
-  svg text {
-    font-family: var(--font-sans);
-  }
-  input[type="range"] {
-    accent-color: var(--color-blue);
+    @apply outline-2 outline-offset-2 outline-blue;
   }
 }
 
 @utility wrap {
-  width: 100%;
-  max-width: 1160px;
-  margin-inline: auto;
-  padding-inline: max(1.25rem, env(safe-area-inset-left, 0px));
+  @apply mx-auto w-full max-w-6xl px-5;
 }
 
 /* The four-colour MoMath rule. */
 @utility momath-rule {
-  background: linear-gradient(90deg, #8b0028 0 25%, #d69a11 25% 50%, #1e7537 50% 75%, #074785 75%);
+  background: linear-gradient(
+    90deg,
+    var(--color-red) 0 25%,
+    var(--color-yellow) 25% 50%,
+    var(--color-green) 50% 75%,
+    var(--color-blue) 75%
+  );
 }

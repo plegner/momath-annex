@@ -2,7 +2,7 @@
   "title": "Coaster Rollers",
   "tagline": "A level ride. No round wheels.",
   "description": "At MoMath you can ride across a bed of curved, pointed rollers in Coaster Rollers. None of them is a ball, yet the ride stays perfectly level. How can a shape with corners roll smoothly?",
-  "accent": "burgundy",
+  "accent": "red",
   "image": "/exhibits/coaster-rollers/thumbnail.svg",
   "imageAlt": "A board resting level on four curved-triangle rollers, each turned to a different angle",
   "note": ["Three corners each.", "Not one bump."],

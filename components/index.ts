@@ -6,8 +6,8 @@
  * needs something reusable that is missing here, add it here in a separate
  * change rather than styling it ad hoc in the exhibit.
  */
-export { ExhibitName, Eq, ConceptBadge } from "./Typography";
-export { ExhibitHero, Section, withExhibitName } from "./Layout";
+export { Eq, ConceptBadge } from "./Typography";
+export { ExhibitHero, Section } from "./Layout";
 export { TopicNav } from "./TopicNav";
 export { LabCard, Stat, StatGrid, Pill, Segmented, Slider } from "./Lab";
 export { WhyItWorks, Panel, Timeline, Ponder } from "./Explain";

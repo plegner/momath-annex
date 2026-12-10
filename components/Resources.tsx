@@ -20,11 +20,11 @@ export function ResourceGrid({ resources }: { resources: Resource[] }) {
           href={r.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group grid content-start gap-2 rounded-2xl border border-line bg-paper p-5 transition-shadow hover:shadow-[var(--shadow-card)]"
+          className="group grid content-start gap-2 rounded-2xl border border-gray-200 bg-white p-5 transition-shadow hover:shadow-card"
         >
-          <span className="text-lg leading-snug font-medium text-ink group-hover:text-blue">{r.title}</span>
-          <span className="text-sm leading-relaxed text-ink-2">{r.description}</span>
-          <span className="text-xs text-ink-3">
+          <span className="text-lg leading-snug font-medium group-hover:text-blue">{r.title}</span>
+          <span className="text-sm leading-relaxed text-gray-600">{r.description}</span>
+          <span className="text-xs text-gray-500">
             {r.by}
             {r.checked && ` · checked ${r.checked}`}
           </span>
@@ -47,16 +47,16 @@ export function MakeCard({
 }: {
   title: ReactNode;
   badge?: ReactNode;
-  tone?: "green" | "gold" | "blue";
+  tone?: "green" | "yellow" | "blue";
   children: ReactNode;
   actions?: ReactNode;
 }) {
-  const tones = { green: "bg-green-50", gold: "bg-gold-50", blue: "bg-blue-50" };
+  const tones = { green: "bg-green-50", yellow: "bg-yellow-50", blue: "bg-blue-50" };
   return (
     <div className={`grid content-start gap-4 rounded-2xl p-6 ${tones[tone]}`}>
-      {badge && <div>{badge}</div>}
-      <h3 className="m-0 text-2xl leading-tight font-medium tracking-tight text-ink">{title}</h3>
-      <div className="grid gap-3 text-[0.95rem] leading-relaxed text-ink-2">{children}</div>
+      {badge}
+      <h3 className="text-2xl leading-tight font-medium tracking-tight">{title}</h3>
+      <div className="grid gap-3 text-base leading-relaxed text-gray-600">{children}</div>
       {actions && <div className="flex flex-wrap gap-4">{actions}</div>}
     </div>
   );

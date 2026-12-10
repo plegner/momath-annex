@@ -55,18 +55,18 @@ async function CopyrightYear() {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${gotham.variable} ${symbols.variable}`}>
-      <body className="flex min-h-screen flex-col">
+    <html lang="en" className={`${gotham.variable} ${symbols.variable} scroll-pt-20 motion-safe:scroll-smooth`}>
+      <body className="flex min-h-screen flex-col text-gray-800 antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-paper focus:px-4 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2"
         >
           Skip to the experience
         </a>
         <div className="fixed inset-x-0 top-0 z-50 h-2 momath-rule" aria-hidden="true" />
 
         <header className="wrap pt-8 pb-5">
-          <Link href="/" className="inline-flex">
+          <Link href="/" className="inline-block">
             <Image src="/brand/annex-logo.svg" alt="MoMath: the digital annex" width={220} height={59} priority />
           </Link>
         </header>
@@ -75,20 +75,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
 
-        <footer className="border-t border-line bg-mist">
+        <footer className="border-t border-gray-200 bg-gray-100">
           <div className="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-6 py-10">
             <Image src="/brand/momath-logo.svg" alt="MoMath" width={130} height={39} />
-            <ul className="m-0 flex list-none flex-wrap gap-x-8 gap-y-2 p-0 text-sm">
+            <ul className="flex flex-wrap gap-x-8 gap-y-2 text-sm">
               {FOOTER_LINKS.map(([label, href]) => (
                 <li key={label}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" className="text-ink-2 hover:text-blue">
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-blue">
                     {label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="wrap flex flex-wrap justify-between gap-2 border-t border-line py-5 text-xs text-ink-3">
+          <div className="wrap flex flex-wrap justify-between gap-2 border-t border-gray-200 py-5 text-xs text-gray-500">
             <span>Private concept demonstration</span>
             <span>
               © <CopyrightYear /> National Museum of Mathematics
